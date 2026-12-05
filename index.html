@@ -695,7 +695,7 @@ document.getElementById('more').addEventListener('click',()=>document.getElement
 const slot=(el,v,quiet)=>{v=v||el.dataset.slot||el.dataset.roll;const ds=[...v];
  el.innerHTML=ds.map(ch=>/\d/.test(ch)?`<span class="slot"><b></b></span>`:`<span>${ch}</span>`).join('');
  const reels=[...el.querySelectorAll('b')];const digs=ds.filter(c=>/\d/.test(c));
- reels.forEach((b,i)=>{const target=+digs[i],turns=2+i;let h='';for(let k=0;k<turns*10+target+1;k++)h+=`<i>${k%10}</i>`;b.innerHTML=h;b.style.transition='none';b.style.transform='translateY(0)';
+ reels.forEach((b,i)=>{const target=+digs[i],turns=2+i;let h='';for(let k=0;k<turns*10+target+1;k++)h+=`<i>${k%10}</i>`;b.innerHTML=h;b.style.transition='none';{const m=document.createElement('i');m.textContent=target;m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-style:normal;display:inline-block;height:auto';b.parentNode.appendChild(m);const w=m.offsetWidth+1;m.remove();if(w>1){b.parentNode.style.width=w+'px';b.parentNode.style.textAlign='center'}}b.style.transform='translateY(0)';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=`transform ${1+i*.35}s cubic-bezier(.15,.85,.25,1.04)`;b.style.transform=`translateY(-${turns*10+target}em)`}))});
  if(quiet)return;let ticks=0;const tk=setInterval(()=>{buzz('tick');if(++ticks>9)clearInterval(tk)},110);
  setTimeout(()=>buzz('ok'),1000+(digs.length-1)*350);
