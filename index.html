@@ -477,6 +477,12 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 0}
 .vf .ttl.go .lo{transform:none}
 .htxt{margin-top:-46px}
 .htxt>p{animation-delay:1.9s}.htxt .btns{animation-delay:2.15s}
+
+/* правки 05.12 */
+.vf .ttl{text-shadow:none;filter:drop-shadow(0 4px 16px rgba(0,0,0,.55))}
+.pn s,.pn.in s,.pn.hot s{background:none}
+.sb{transform:translateY(16px);transition:opacity .28s ease,transform .32s ease}
+.shot ellipse{transition:stroke-dashoffset .4s ease}
 </style>
 </head>
 <body class="p-teal">
@@ -721,9 +727,9 @@ for(const el of document.querySelectorAll('[data-a]'))seen.observe(el);
  const step=t=>{const dt=Math.min(50,t-t0);t0=t;if(vis&&!rm){const frac=ph%1,near=Math.min(frac,1-frac);const sp=.00018+.0011*Math.min(1,near*2.2)**1.6;ph+=sp*dt;draw()}requestAnimationFrame(step)};
  draw();requestAnimationFrame(step);}
 // подписчики по очереди: барабан, затем красная обводка
-{const rows=[...subs.children];let started=false;
- new IntersectionObserver(es=>{if(!es[0].isIntersecting||started)return;started=true;
-  rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('go');buzz('light');setTimeout(()=>{r.classList.add('hit');buzz('medium')},700)},i*1300))},{threshold:.35}).observe(subs);
+{const rows=[...subs.children];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const r=e.target;r.classList.add('go');buzz('light');setTimeout(()=>{r.classList.add('hit');buzz('medium')},220)}),{rootMargin:'0px 0px -6% 0px',threshold:.05});
+ rows.forEach(r=>io.observe(r));
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)rows.forEach(r=>r.classList.add('go','hit'));}
 // таймкод
 const tc=document.getElementById('tc');let fr=0;setInterval(()=>{fr++;const f=fr%25,sec=Math.floor(fr/25),p=n=>String(n).padStart(2,'0');tc.textContent=`00:${p(Math.floor(sec/60)%60)}:${p(sec%60)}:${p(f)}`},40);
