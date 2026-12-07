@@ -176,6 +176,13 @@ p{margin:0;color:var(--mute)}
 .pkr em::after{content:"›";margin-left:8px;color:var(--mint)}
 .pkr.on{border-color:var(--teal);background:linear-gradient(140deg,color-mix(in srgb,var(--teal) 26%,transparent),rgba(3,18,26,.5));box-shadow:0 0 0 1px var(--teal),0 16px 40px -22px var(--teal)}
 .btn[hidden]{display:none}
+.dock{display:grid;gap:10px;justify-items:center}
+.dock .btn{width:100%;box-sizing:border-box;margin:0}
+#payb{order:-1;color:var(--ink);background:rgba(10,24,26,.92);border:1px solid var(--teal);box-shadow:0 0 0 1px var(--teal),0 14px 34px -14px var(--teal);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:payup .35s var(--sp)}
+#payb::after{content:"›";margin-left:10px;color:var(--mint)}
+@keyframes payup{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+body.paying main{padding-bottom:190px}
+
 .pkr.on em{color:var(--mint)}
 .pkr .bd{position:absolute;top:-11px;left:14px;font:400 12px/22px var(--fd);letter-spacing:.05em;padding:0 10px;border-radius:99px;color:#0b0c0d;background:var(--safe)}
 .pkr .bd.bmax{background:var(--mint)}
@@ -322,7 +329,7 @@ p{margin:0;color:var(--mute)}
       <a class="pkr" role="button" aria-pressed="false" data-p="990" href="https://chistyakovcompany-droid.github.io/klub/razbor/paket/?p=990"><span class="c"><b>40 роликов и 80 сценариев</b><i><u>25 ₽</u> за ролик</i></span><em>990 ₽</em></a>
     </div>
     <p>Сценарий в пакете это разбор твоего текста или новый с нуля, на выбор</p>
-    <p>Нажми на пакет и кнопка внизу сменится на оплату. Покупаешь один раз, это не подписка</p>
+    <p>Нажми на пакет, и над кнопкой «бесплатно» появится кнопка оплаты. Покупаешь один раз, это не подписка</p>
     <p class="small">Сильнее всего бот в разговорных экспертных роликах. Просмотров он не обещает, но даёт точные советы, которые повышают шанс попасть в рекомендации</p>
   </div>
 </main>
@@ -423,13 +430,13 @@ p{margin:0;color:var(--mute)}
     e.preventDefault();
     var was=a.classList.contains('on');
     rs.forEach(function(x){x.classList.toggle('on',x===a&&!was);x.setAttribute('aria-pressed',x===a&&!was?'true':'false')});
-    if(was){pb.hidden=true;go.hidden=false}
-    else{pb.textContent='Оплатить '+a.dataset.p+' ₽';pb.href=a.href;pb.hidden=false;go.hidden=true}
+    if(was){pb.hidden=true;document.body.classList.remove('paying')}
+    else{pb.textContent='Оплатить '+a.dataset.p+' ₽';pb.href=a.href;pb.hidden=false;document.body.classList.add('paying')}
     hz('light');
   })});
   var fr=document.getElementById('free');
   if(fr){fr.setAttribute('role','button');fr.setAttribute('tabindex','0');fr.style.cursor='pointer';
-    var back=function(){rs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});pb.hidden=true;go.hidden=false;hz('light');go.animate&&go.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})};
+    var back=function(){rs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});pb.hidden=true;document.body.classList.remove('paying');hz('light');go.animate&&go.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})};
     fr.addEventListener('click',back);fr.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();back()}});
   }
   pb.addEventListener('click',function(e){
