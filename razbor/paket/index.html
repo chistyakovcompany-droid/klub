@@ -56,7 +56,7 @@ p{margin:0;color:var(--mute)}
 .pk .w{font:400 21px/1.3 var(--fd);letter-spacing:.03em}
 .pk p{color:#d5e2e0;text-wrap:balance}
 .steps{display:grid;gap:12px}
-.tiers{display:grid;gap:12px}
+.tiers{display:grid;gap:18px}
 .t{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:3px;align-items:center;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .25s var(--sp),border-color .25s,background .25s}
 .t:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .t:active{transform:scale(.98)}
@@ -65,6 +65,7 @@ p{margin:0;color:var(--mute)}
 .t .per{grid-column:1;font-size:14px;color:var(--mute)}
 .t .pr{grid-column:2;grid-row:1/4;font:400 28px/1 var(--fd);letter-spacing:.02em;color:var(--ink);white-space:nowrap}
 .t .bd{position:absolute;top:-11px;left:16px;font:400 12px/22px var(--fd);letter-spacing:.05em;padding:0 10px;border-radius:99px;color:#0b0c0d;background:var(--safe)}
+.t .bd.b2{background:var(--mint)}
 .t.on{border-color:var(--teal);background:linear-gradient(140deg,color-mix(in srgb,var(--teal) 26%,transparent),rgba(3,18,26,.5));box-shadow:0 0 0 1px var(--teal),0 16px 40px -22px var(--teal)}
 .t.on .pr{color:var(--mint)}
 .nosub{text-align:center;color:#d5e2e0;margin-top:-26px;font-size:15px}
@@ -75,7 +76,7 @@ p{margin:0;color:var(--mute)}
 <body>
 <div class="bg"></div><div class="orb"></div><div class="grain"></div>
 <main>
-  <h1>Пакет <span class="grad">разборов</span></h1>
+  <h1>Выбери <span class="grad">пакет</span></h1>
 
   <div class="tiers" role="radiogroup" aria-label="Выбери пакет">
     <button class="t" type="button" role="radio" aria-checked="false" data-p="290" data-k="290">
@@ -85,13 +86,14 @@ p{margin:0;color:var(--mute)}
       <span class="pr">290 ₽</span>
     </button>
     <button class="t on" type="button" role="radio" aria-checked="true" data-p="490" data-k="490">
-      <span class="bd">Выгодно</span>
+      <span class="bd">Советуем</span>
       <span class="nm">Основной</span>
       <span class="ct">15 роликов и 30 сценариев</span>
       <span class="per"><span class="mk">32 ₽ за ролик</span>, почти вдвое дешевле</span>
       <span class="pr">490 ₽</span>
     </button>
     <button class="t" type="button" role="radio" aria-checked="false" data-p="990" data-k="990">
+      <span class="bd b2">Самый выгодный</span>
       <span class="nm">Большой</span>
       <span class="ct">40 роликов и 80 сценариев</span>
       <span class="per">25 ₽ за ролик</span>
@@ -124,6 +126,8 @@ p{margin:0;color:var(--mute)}
 <script>
 (function(){
   var pay=document.getElementById('pay'),ts=[].slice.call(document.querySelectorAll('.t'));
+  var q=(location.search.match(/[?&]p=(290|490|990)/)||[])[1];
+  setTimeout(function(){if(q){var t=document.querySelector('.t[data-k="'+q+'"]');t&&t.click()}},0);
   ts.forEach(function(t){t.addEventListener('click',function(){
     ts.forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-checked',x===t?'true':'false')});
     pay.textContent='Купить за '+t.dataset.p+' ₽';
