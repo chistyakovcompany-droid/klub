@@ -165,16 +165,18 @@ p{margin:0;color:var(--mute)}
 .pr s{font:400 20px/1 var(--fd);color:var(--mute);text-decoration-color:var(--bad);text-decoration-thickness:3px}
 .pr b{font:400 34px/1 var(--fd);letter-spacing:.02em}
 
-.pkl{display:grid;gap:20px;margin:8px 0 4px}
+.pkl{display:grid;gap:12px;margin:8px 0 4px}
 .pkr{position:relative;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;text-align:left;transition:transform .25s var(--sp)}
 .pkr:active{transform:scale(.98)}
 .pkr .c{display:grid;gap:3px}
 .pkr b{font:400 16px/1.25 var(--fd);letter-spacing:.02em}
-.pkr i{font-style:normal;font-size:14px;color:var(--mute)}
+.pkr i{font-style:normal;font-size:15px;color:var(--mute)}
+.pkr i u{text-decoration:none;font:400 17px/1 var(--fd);color:var(--mint);margin-right:2px}
 .pkr em{font:400 22px/1 var(--fd);font-style:normal;white-space:nowrap}
 .pkr em::after{content:"›";margin-left:8px;color:var(--mint)}
-.pkr.hot{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
-.pkr.hot em{color:var(--mint)}
+.pkr.on{border-color:var(--teal);background:linear-gradient(140deg,color-mix(in srgb,var(--teal) 26%,transparent),rgba(3,18,26,.5));box-shadow:0 0 0 1px var(--teal),0 16px 40px -22px var(--teal)}
+.btn[hidden]{display:none}
+.pkr.on em{color:var(--mint)}
 .pkr .bd{position:absolute;top:-11px;left:14px;font:400 12px/22px var(--fd);letter-spacing:.05em;padding:0 10px;border-radius:99px;color:#0b0c0d;background:var(--safe)}
 .pkr .bd.bmax{background:var(--mint)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,transparent,rgba(8,9,10,.94) 38%)}
@@ -305,16 +307,16 @@ p{margin:0;color:var(--mute)}
     <p>Понравится, бери пакет</p>
     <div class="pr"><b>от 290 ₽</b></div>
     <div class="pkl">
-      <a class="pkr" href="https://chistyakovcompany-droid.github.io/klub/razbor/paket/?p=290"><span class="c"><b>5 роликов и 10 сценариев</b><i>58 ₽ за ролик</i></span><em>290 ₽</em></a>
-      <a class="pkr hot" href="https://chistyakovcompany-droid.github.io/klub/razbor/paket/?p=490"><span class="bd">Советуем</span><span class="c"><b>15 роликов и 30 сценариев</b><i>32 ₽ за ролик, почти вдвое дешевле, чем в маленьком</i></span><em>490 ₽</em></a>
-      <a class="pkr" href="https://chistyakovcompany-droid.github.io/klub/razbor/paket/?p=990"><span class="bd bmax">Самый выгодный</span><span class="c"><b>40 роликов и 80 сценариев</b><i>25 ₽ за ролик</i></span><em>990 ₽</em></a>
+      <a class="pkr" role="button" aria-pressed="false" data-p="290" href="https://chistyakovcompany-droid.github.io/klub/razbor/paket/?p=290"><span class="c"><b>5 роликов и 10 сценариев</b><i><u>58 ₽</u> за ролик</i></span><em>290 ₽</em></a>
+      <a class="pkr" role="button" aria-pressed="false" data-p="490" href="https://chistyakovcompany-droid.github.io/klub/razbor/paket/?p=490"><span class="c"><b>15 роликов и 30 сценариев</b><i><u>32 ₽</u> за ролик</i></span><em>490 ₽</em></a>
+      <a class="pkr" role="button" aria-pressed="false" data-p="990" href="https://chistyakovcompany-droid.github.io/klub/razbor/paket/?p=990"><span class="c"><b>40 роликов и 80 сценариев</b><i><u>25 ₽</u> за ролик</i></span><em>990 ₽</em></a>
     </div>
-    <p>Нажми на любой пакет, чтобы выбрать его и оплатить. Покупаешь один раз, это не подписка</p>
+    <p>Нажми на пакет и кнопка внизу сменится на оплату. Покупаешь один раз, это не подписка</p>
     <p class="small">Сильнее всего бот в разговорных экспертных роликах. Просмотров он не обещает, но даёт точные советы, которые повышают шанс попасть в рекомендации</p>
   </div>
 </main>
 
-<div class="dock"><a class="btn" id="go" href="https://t.me/moy_rolik_bot">Разобрать ролик бесплатно</a></div>
+<div class="dock"><a class="btn" id="go" href="https://t.me/moy_rolik_bot">Разобрать ролик бесплатно</a><a class="btn" id="payb" href="https://chistyakovcompany-droid.github.io/klub/razbor/paket/" hidden>Оплатить</a></div>
 <script>
 (function(){
   var w=document.getElementById('wave'),h=[30,52,38,64,44,58,34,48,60,40,54,36,0,0,0,0,46,62,38,56,42,66,36,50,58,40,52,34];
@@ -404,9 +406,19 @@ p{margin:0;color:var(--mute)}
 <script>
 (function(){
   var tg=window.Telegram&&window.Telegram.WebApp;
-  [].slice.call(document.querySelectorAll('.pkr')).forEach(function(a){a.addEventListener('click',function(e){
-    if(tg&&tg.initData&&tg.openLink){e.preventDefault();try{tg.HapticFeedback.impactOccurred('light')}catch(_){}tg.openLink(a.href)}
+  var go=document.getElementById('go'),pb=document.getElementById('payb'),rs=[].slice.call(document.querySelectorAll('.pkr'));
+  function hz(k){try{tg.HapticFeedback.impactOccurred(k)}catch(_){}}
+  rs.forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();
+    var was=a.classList.contains('on');
+    rs.forEach(function(x){x.classList.toggle('on',x===a&&!was);x.setAttribute('aria-pressed',x===a&&!was?'true':'false')});
+    if(was){pb.hidden=true;go.hidden=false}
+    else{pb.textContent='Оплатить '+a.dataset.p+' ₽';pb.href=a.href;pb.hidden=false;go.hidden=true}
+    hz('light');
   })});
+  pb.addEventListener('click',function(e){
+    if(tg&&tg.initData&&tg.openLink){e.preventDefault();hz('medium');tg.openLink(pb.href)}
+  });
 })();
 </script>
 

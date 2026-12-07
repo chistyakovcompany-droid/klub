@@ -56,13 +56,14 @@ p{margin:0;color:var(--mute)}
 .pk .w{font:400 21px/1.3 var(--fd);letter-spacing:.03em}
 .pk p{color:#d5e2e0;text-wrap:balance}
 .steps{display:grid;gap:12px}
-.tiers{display:grid;gap:18px}
+.tiers{display:grid;gap:12px}
 .t{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:3px;align-items:center;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .25s var(--sp),border-color .25s,background .25s}
 .t:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .t:active{transform:scale(.98)}
 .t .nm{grid-column:1;font:400 20px/1.2 var(--fd);letter-spacing:.03em;color:var(--ink)}
 .t .ct{grid-column:1;font-size:16px;color:var(--ink)}
-.t .per{grid-column:1;font-size:14px;color:var(--mute)}
+.t .per{grid-column:1;font-size:15px;color:var(--mute)}
+.t .per b{font:400 17px/1 var(--fd);color:var(--mint);margin-right:2px}
 .t .pr{grid-column:2;grid-row:1/4;font:400 28px/1 var(--fd);letter-spacing:.02em;color:var(--ink);white-space:nowrap}
 .t .bd{position:absolute;top:-11px;left:16px;font:400 12px/22px var(--fd);letter-spacing:.05em;padding:0 10px;border-radius:99px;color:#0b0c0d;background:var(--safe)}
 .t .bd.b2{background:var(--mint)}
@@ -82,21 +83,19 @@ p{margin:0;color:var(--mute)}
     <button class="t" type="button" role="radio" aria-checked="false" data-p="290" data-k="290">
       <span class="nm">Старт</span>
       <span class="ct">5 роликов и 10 сценариев</span>
-      <span class="per">58 ₽ за ролик</span>
+      <span class="per"><b>58 ₽</b> за ролик</span>
       <span class="pr">290 ₽</span>
     </button>
     <button class="t on" type="button" role="radio" aria-checked="true" data-p="490" data-k="490">
-      <span class="bd">Советуем</span>
       <span class="nm">Основной</span>
       <span class="ct">15 роликов и 30 сценариев</span>
-      <span class="per"><span class="mk">32 ₽ за ролик</span>, почти вдвое дешевле</span>
+      <span class="per"><b>32 ₽</b> за ролик</span>
       <span class="pr">490 ₽</span>
     </button>
     <button class="t" type="button" role="radio" aria-checked="false" data-p="990" data-k="990">
-      <span class="bd b2">Самый выгодный</span>
       <span class="nm">Большой</span>
       <span class="ct">40 роликов и 80 сценариев</span>
-      <span class="per">25 ₽ за ролик</span>
+      <span class="per"><b>25 ₽</b> за ролик</span>
       <span class="pr">990 ₽</span>
     </button>
   </div>
@@ -122,7 +121,7 @@ p{margin:0;color:var(--mute)}
 
   <p class="small">Сильнее всего бот в разговорных экспертных роликах. Просмотров он не обещает, но даёт точные советы, которые повышают шанс попасть в рекомендации</p>
 </main>
-<div class="dock"><a class="btn" id="pay" href="https://t.me/moy_rolik_bot?start=testpaket490">Купить за 490 ₽</a></div>
+<div class="dock"><a class="btn" id="pay" href="https://t.me/moy_rolik_bot?start=testpaket490">Оплатить 490 ₽</a></div>
 <script>
 (function(){
   var pay=document.getElementById('pay'),ts=[].slice.call(document.querySelectorAll('.t'));
@@ -130,7 +129,7 @@ p{margin:0;color:var(--mute)}
   setTimeout(function(){if(q){var t=document.querySelector('.t[data-k="'+q+'"]');t&&t.click()}},0);
   ts.forEach(function(t){t.addEventListener('click',function(){
     ts.forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-checked',x===t?'true':'false')});
-    pay.textContent='Купить за '+t.dataset.p+' ₽';
+    pay.textContent='Оплатить '+t.dataset.p+' ₽';
     pay.href='https://t.me/moy_rolik_bot?start=testpaket'+t.dataset.k;
     try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
   })});
