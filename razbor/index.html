@@ -427,6 +427,11 @@ p{margin:0;color:var(--mute)}
     else{pb.textContent='Оплатить '+a.dataset.p+' ₽';pb.href=a.href;pb.hidden=false;go.hidden=true}
     hz('light');
   })});
+  var fr=document.getElementById('free');
+  if(fr){fr.setAttribute('role','button');fr.setAttribute('tabindex','0');fr.style.cursor='pointer';
+    var back=function(){rs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});pb.hidden=true;go.hidden=false;hz('light');go.animate&&go.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})};
+    fr.addEventListener('click',back);fr.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();back()}});
+  }
   pb.addEventListener('click',function(e){
     if(tg&&tg.initData&&tg.openLink){e.preventDefault();hz('medium');tg.openLink(pb.href)}
   });
