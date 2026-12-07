@@ -105,12 +105,13 @@ p{margin:0;color:var(--mute)}
 
 /* 1 сценарий */
 .sa{position:absolute;left:14px;right:14px;top:14px}
-.ln{position:relative;height:16px;margin-bottom:7px;border-radius:6px;width:var(--w);background:rgba(255,255,255,.2)}
+.ln{position:relative;width:fit-content;max-width:78%;height:23px;margin-bottom:6px;padding:0 9px;border-radius:7px;background:rgba(255,255,255,.13);font-size:11.5px;line-height:23px;white-space:nowrap;color:var(--ink)}
 .ln::after{content:attr(data-t);position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-size:12px;white-space:nowrap;color:var(--mint)}
-.ln.good{background:linear-gradient(90deg,color-mix(in srgb,var(--teal) 70%,transparent),color-mix(in srgb,var(--mint) 55%,transparent))}
+.ln.good{background:linear-gradient(90deg,color-mix(in srgb,var(--teal) 55%,transparent),color-mix(in srgb,var(--mint) 35%,transparent))}
 .ln.weak{animation:weak 9s infinite both}
 .ln.weak::after{color:var(--bad)}
-@keyframes weak{0%,14%{background:rgba(255,255,255,.2)}22%,40%{background:color-mix(in srgb,var(--bad) 70%,transparent);height:16px;margin-bottom:7px;opacity:1;transform:none}52%,92%{background:var(--bad);height:0;margin-bottom:0;opacity:0;transform:translateX(30px)}100%{height:16px;margin-bottom:7px;opacity:1;transform:none;background:rgba(255,255,255,.2)}}
+@keyframes weak{0%,14%{background:rgba(255,255,255,.13)}22%,40%{background:color-mix(in srgb,var(--bad) 60%,transparent);height:23px;margin-bottom:6px;opacity:1;transform:none}52%,92%{background:var(--bad);height:0;margin-bottom:0;opacity:0;transform:translateX(30px)}100%{height:23px;margin-bottom:6px;opacity:1;transform:none;background:rgba(255,255,255,.13)}}
+.sc.scn{height:196px}
 
 /* 2 лишнее и недостающее */
 .tr{position:absolute;left:14px;right:14px;top:56px;height:38px;display:flex;gap:4px}
@@ -139,13 +140,14 @@ p{margin:0;color:var(--mute)}
 
 /* 4 звук */
 .wave{position:absolute;left:14px;right:14px;top:22px;height:84px;display:flex;align-items:center;justify-content:center;gap:3px}
-.wave i{flex:0 0 5px;border-radius:3px;height:var(--h);background:linear-gradient(180deg,var(--mint),var(--teal));animation:loud 9s infinite both}
+.wave i{flex:0 0 5px;border-radius:3px;height:var(--h);background:linear-gradient(180deg,var(--mint),var(--teal));animation:loud 4.5s infinite both}
+.snd .note span{animation-duration:4.5s}
 @keyframes loud{0%,50%{transform:scaleY(.5)}62%,92%{transform:scaleY(1)}100%{transform:scaleY(.5)}}
-.wave i.gap{height:3px;background:var(--bad);animation:gap 9s infinite both}
+.wave i.gap{height:3px;background:var(--bad);animation:gap 4.5s infinite both}
 @keyframes gap{0%,12%{flex-basis:5px;opacity:.5}18%,36%{flex-basis:5px;opacity:1;box-shadow:0 0 8px var(--bad)}48%,92%{flex-basis:0px;opacity:0;margin-right:-3px}100%{flex-basis:5px;opacity:.5}}
 
-.know{display:grid;gap:12px;margin-top:14px}.know h2{text-wrap:wrap}.know>p{text-wrap:pretty}
-.kl{display:grid;gap:10px}
+.know{display:grid;gap:20px;margin-top:14px}.know h2{text-wrap:wrap}.know>p{text-wrap:pretty}
+.kl{display:grid;gap:12px;margin-top:6px}
 .kn{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:16px;line-height:1.4;color:var(--mute);text-wrap:pretty}
 .kn u{text-decoration:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;font:400 13px var(--fd);color:#0b0c0d;background:linear-gradient(135deg,var(--teal),var(--mint))}
 .kn b{display:block;font:400 18px/1.25 var(--fd);letter-spacing:.03em;color:var(--ink);margin-bottom:3px}.js .kn{opacity:0;transform:translateX(-24px) scale(.96);transition:opacity .45s,transform .6s var(--sp)}.js .kn.in{opacity:1;transform:none}
@@ -221,13 +223,13 @@ p{margin:0;color:var(--mute)}
     <h2>Что он <span class="grad">смотрит</span></h2>
 
     <div class="it">
-      <div class="sc" aria-hidden="true">
+      <div class="sc scn" aria-hidden="true">
         <div class="sa">
-          <div class="ln good" style="--w:62%" data-t="сильно"></div>
-          <div class="ln weak" style="--w:70%" data-t="слабо"></div>
-          <div class="ln" style="--w:55%" data-t=""></div>
-          <div class="ln weak" style="--w:66%" data-t="повтор"></div>
-          <div class="ln good" style="--w:58%" data-t="сильно"></div>
+          <div class="ln good" data-t="сильно">Как снять так, будто у тебя две камеры</div>
+          <div class="ln weak" data-t="слабо">Всем привет, сегодня расскажу про…</div>
+          <div class="ln" data-t="">Говоришь обе фразы подряд, без паузы</div>
+          <div class="ln weak" data-t="повтор">То есть говоришь две фразы подряд</div>
+          <div class="ln good" data-t="сильно">Сохрани, чтобы не забыть на съёмке</div>
         </div>
         <div class="note"><span class="n1">Две слабые части тянут ролик вниз</span><span class="n2">−20 секунд без потери смысла</span></div>
       </div>
@@ -263,7 +265,7 @@ p{margin:0;color:var(--mute)}
     </div>
 
     <div class="it">
-      <div class="sc" aria-hidden="true">
+      <div class="sc snd" aria-hidden="true">
         <div class="wave" id="wave"></div>
         <div class="note"><span class="n1">Пауза 0,7 с и тихий голос</span><span class="n2">Плотнее и громче</span></div>
       </div>
@@ -272,7 +274,7 @@ p{margin:0;color:var(--mute)}
   </div>
 
   <div class="know">
-    <h2>Не совет «добавь динамики», а <span class="grad">точный разбор</span></h2>
+    <h2>Не совет «добавь динамики», а <span class="grad" style="display:block">точный разбор</span></h2>
     <p>Обычная нейросеть отвечает общими словами. Этот бот называет <span class="mk">фразу, секунду и причину</span>, потому что работает по правилам, а не на глаз</p>
     <div class="kl">
       <div class="kn"><u>1</u><div><b>Знает, почему ролик досматривают</b>законы драматургии: обещание, ставка, поворот, сильный финал</div></div>
