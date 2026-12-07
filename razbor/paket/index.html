@@ -125,12 +125,14 @@ p{margin:0;color:var(--mute)}
 <script>
 (function(){
   var pay=document.getElementById('pay'),ts=[].slice.call(document.querySelectorAll('.t'));
+  var om=location.search.match(/[?&]o=(RB[A-Z0-9]{6,20})(?:&|$)/),ord=om?'_'+om[1]:'';
+  pay.href='https://t.me/moy_rolik_bot?start=buy490'+ord;
   var q=(location.search.match(/[?&]p=(290|490|990)/)||[])[1];
   setTimeout(function(){if(q){var t=document.querySelector('.t[data-k="'+q+'"]');t&&t.click()}},0);
   ts.forEach(function(t){t.addEventListener('click',function(){
     ts.forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-checked',x===t?'true':'false')});
     pay.textContent='Оплатить '+t.dataset.p+' ₽';
-    pay.href='https://t.me/moy_rolik_bot?start=testpaket'+t.dataset.k;
+    pay.href='https://t.me/moy_rolik_bot?start=buy'+t.dataset.k+ord;
     try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
   })});
 })();
