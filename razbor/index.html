@@ -186,6 +186,15 @@ body.paying main{padding-bottom:190px}
 .pkr.on em{color:var(--mint)}
 .pkr .bd{position:absolute;top:-11px;left:14px;font:400 12px/22px var(--fd);letter-spacing:.05em;padding:0 10px;border-radius:99px;color:#0b0c0d;background:var(--safe)}
 .pkr .bd.bmax{background:var(--mint)}
+.cap{position:relative;margin-top:4px;padding:14px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--teal) 70%,transparent);background:rgba(3,18,26,.5);display:grid;gap:8px;text-align:left}
+.cap .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;font:400 14px var(--fd);letter-spacing:.04em;color:var(--mint)}
+.cap .cb{font:15px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d5e2e0}
+.cap .ok{font:400 12px/22px var(--fd);padding:0 10px;border-radius:99px;color:#0b0c0d;background:var(--safe);opacity:0;animation:capok 4.5s infinite}
+.cap .fng{position:absolute;right:26px;bottom:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--mint);opacity:0;animation:capf 4.5s infinite}
+.cap{animation:capb 4.5s infinite}
+@keyframes capf{0%,18%{opacity:0;transform:scale(1.5)}26%{opacity:1;transform:scale(1)}34%{opacity:1;transform:scale(.7)}44%,100%{opacity:0;transform:scale(.7)}}
+@keyframes capok{0%,34%{opacity:0;transform:translateY(4px)}42%,82%{opacity:1;transform:none}92%,100%{opacity:0}}
+@keyframes capb{0%,32%{background:rgba(3,18,26,.5)}38%{background:color-mix(in srgb,var(--teal) 22%,rgba(3,18,26,.5))}52%,100%{background:rgba(3,18,26,.5)}}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,transparent,rgba(8,9,10,.94) 38%)}
 .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;max-width:528px;min-height:56px;margin:0 auto;border-radius:18px;font:400 19px var(--fd);letter-spacing:.04em;color:#0b0c0d;text-decoration:none;background:linear-gradient(100deg,var(--teal),var(--mint) 55%,var(--teal));box-shadow:0 10px 30px -12px color-mix(in srgb,var(--teal) 70%,transparent);transition:transform .25s var(--sp)}
 .btn:active{transform:scale(.96)}
@@ -299,6 +308,24 @@ body.paying main{padding-bottom:190px}
         <div class="note"><span class="n1">Пауза 0,7 с и тихий голос</span><span class="n2">Плотнее и громче</span></div>
       </div>
       <div class="tx"><h3>Звук, паузы и темп</h3><p><span class="mk">По замерам</span>, а не на глаз. Свет и кадр тоже с выводом: хорошо или плохо</p></div>
+    </div>
+  </div>
+
+  <div class="pain" id="got">
+    <h2>Что придёт <span class="grad">в разборе</span></h2>
+    <p>Не общие слова, а готовые вещи, которые можно <span class="mk">сразу взять и использовать</span></p>
+    <div class="kl">
+      <div class="kn"><u>1</u><div><b>Оценка и шанс на рекомендации</b>из 10, отдельно первые 3 секунды</div></div>
+      <div class="kn"><u>2</u><div><b>Что убрать и что добавить</b>точная фраза, секунда и причина</div></div>
+      <div class="kn"><u>3</u><div><b>Сценарий после правок</b>твой текст, уже без лишнего</div></div>
+      <div class="kn"><u>4</u><div><b>Новые хуки</b>варианты первой фразы под твой ролик</div></div>
+      <div class="kn"><u>5</u><div><b>Что снять дальше</b>темы следующих роликов</div></div>
+      <div class="kn"><u>6</u><div><b>Подпись к ролику</b>готовая, нажал и скопировал</div></div>
+    </div>
+    <div class="cap" aria-hidden="true">
+      <div class="ch">Подпись к ролику<span class="ok">Скопировано ✓</span></div>
+      <div class="cb">Три ошибки в начале ролика, из-за которых его листают. Сохрани, чтобы проверить свой следующий ролик</div>
+      <i class="fng"></i>
     </div>
   </div>
 
