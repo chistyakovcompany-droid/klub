@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Пакет разборов</title>
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Tenor+Sans&display=swap">
 <style>
 /* Одна колонка под телефон: большой мультик разбора сверху, ниже четыре широких мини-мультика и одна кнопка */
@@ -57,28 +56,55 @@ p{margin:0;color:var(--mute)}
 .pk .w{font:400 21px/1.3 var(--fd);letter-spacing:.03em}
 .pk p{color:#d5e2e0;text-wrap:balance}
 .steps{display:grid;gap:12px}
+.tiers{display:grid;gap:12px}
+.t{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:3px;align-items:center;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .25s var(--sp),border-color .25s,background .25s}
+.t:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.t:active{transform:scale(.98)}
+.t .nm{grid-column:1;font:400 20px/1.2 var(--fd);letter-spacing:.03em;color:var(--ink)}
+.t .ct{grid-column:1;font-size:16px;color:var(--ink)}
+.t .per{grid-column:1;font-size:14px;color:var(--mute)}
+.t .pr{grid-column:2;grid-row:1/4;font:400 28px/1 var(--fd);letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.t .bd{position:absolute;top:-11px;left:16px;font:400 12px/22px var(--fd);letter-spacing:.05em;padding:0 10px;border-radius:99px;color:#0b0c0d;background:var(--safe)}
+.t.on{border-color:var(--teal);background:linear-gradient(140deg,color-mix(in srgb,var(--teal) 26%,transparent),rgba(3,18,26,.5));box-shadow:0 0 0 1px var(--teal),0 16px 40px -22px var(--teal)}
+.t.on .pr{color:var(--mint)}
+.nosub{text-align:center;color:#d5e2e0;margin-top:-26px;font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
-<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 <div class="bg"></div><div class="orb"></div><div class="grain"></div>
 <main>
   <h1>Пакет <span class="grad">разборов</span></h1>
 
-  <div class="pk">
-    <div class="old">990 ₽</div>
-    <div class="new">490 ₽</div>
-    <div class="w"><span class="mk">15 роликов и 30 сценариев</span></div>
-    <p>Это 32&nbsp;₽ за разбор ролика. Покупаешь один раз, это не подписка, автосписаний нет</p>
+  <div class="tiers" role="radiogroup" aria-label="Выбери пакет">
+    <button class="t" type="button" role="radio" aria-checked="false" data-p="290" data-k="290">
+      <span class="nm">Старт</span>
+      <span class="ct">5 роликов и 10 сценариев</span>
+      <span class="per">58 ₽ за ролик</span>
+      <span class="pr">290 ₽</span>
+    </button>
+    <button class="t on" type="button" role="radio" aria-checked="true" data-p="490" data-k="490">
+      <span class="bd">Выгодно</span>
+      <span class="nm">Основной</span>
+      <span class="ct">15 роликов и 30 сценариев</span>
+      <span class="per"><span class="mk">32 ₽ за ролик</span>, почти вдвое дешевле</span>
+      <span class="pr">490 ₽</span>
+    </button>
+    <button class="t" type="button" role="radio" aria-checked="false" data-p="990" data-k="990">
+      <span class="nm">Большой</span>
+      <span class="ct">40 роликов и 80 сценариев</span>
+      <span class="per">25 ₽ за ролик</span>
+      <span class="pr">990 ₽</span>
+    </button>
   </div>
+  <p class="nosub">Покупаешь один раз. Это не подписка, автосписаний нет</p>
 
   <div class="steps">
     <h2>Что ты <span class="grad">получаешь</span></h2>
     <div class="kl">
-      <div class="kn"><u>15</u><div><b>Разборов роликов</b>шанс на рекомендации, что убрать, что добавить, как смонтировать</div></div>
-      <div class="kn"><u>30</u><div><b>Разборов сценариев</b>проверка текста до съёмки или сценарий с нуля по твоей теме</div></div>
+      <div class="kn"><u>▶</u><div><b>Разборы роликов</b>шанс на рекомендации, что убрать, что добавить, как смонтировать</div></div>
+      <div class="kn"><u>✎</u><div><b>Разборы сценариев</b>проверка текста до съёмки или сценарий с нуля по твоей теме</div></div>
       <div class="kn"><u>∞</u><div><b>Без срока</b>пакет не сгорает, трать в своём темпе</div></div>
     </div>
   </div>
@@ -94,7 +120,18 @@ p{margin:0;color:var(--mute)}
 
   <p class="small">Сильнее всего бот в разговорных экспертных роликах. Просмотров он не обещает, но даёт точные советы, которые повышают шанс попасть в рекомендации</p>
 </main>
-<div class="dock"><a class="btn" id="pay" href="https://t.me/moy_rolik_bot?start=testpaket">Купить за 490 ₽</a></div>
+<div class="dock"><a class="btn" id="pay" href="https://t.me/moy_rolik_bot?start=testpaket490">Купить за 490 ₽</a></div>
+<script>
+(function(){
+  var pay=document.getElementById('pay'),ts=[].slice.call(document.querySelectorAll('.t'));
+  ts.forEach(function(t){t.addEventListener('click',function(){
+    ts.forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-checked',x===t?'true':'false')});
+    pay.textContent='Купить за '+t.dataset.p+' ₽';
+    pay.href='https://t.me/moy_rolik_bot?start=testpaket'+t.dataset.k;
+    try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+  })});
+})();
+</script>
 
 </body>
 </html>
