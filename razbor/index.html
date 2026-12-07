@@ -380,7 +380,8 @@ p{margin:0;color:var(--mute)}
   if(/[?&#]svoi\b/.test(location.search+location.hash)||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param==='svoi')){go.textContent='Разобрать ролик';var fr=document.getElementById('free');if(fr)fr.hidden=true}
   go.addEventListener('pointerdown',function(){buzz('medium')});
   go.addEventListener('click',function(e){
-    if(inTg&&tg.openTelegramLink){e.preventDefault();buzz('ok');try{tg.openTelegramLink(go.href)}catch(x){location.href=go.href}}
+    /* внутри Телеграма кнопка закрывает страницу и возвращает в чат с ботом */
+    if(inTg){e.preventDefault();buzz('ok');setTimeout(function(){try{tg.close()}catch(x){location.href=go.href}},120)}
   });
 })();
 </script>
