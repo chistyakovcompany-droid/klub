@@ -503,12 +503,12 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 0}
     <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
     <h1 class="ttl" id="ttl" aria-label="Клуб Чистякова"></h1>
     <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-    <span class="tag"><i></i>REC · Клуб открыт</span><span class="tc" id="tc">00:00:00:00</span>
+    <span class="tag"><i></i>Вход закрыт</span><span class="tc" id="tc">00:00:00:00</span>
   </div>
   <div class="htxt">
     <p data-a="up" style="--dl:.12s">Научись вести блог без команды: быстро, качественно и так, чтобы тебя замечали среди конкурентов. Визуал, продвижение и нейросети в одном месте</p>
     <div class="btns" data-a="up" style="--dl:.24s">
-      <a class="btn tap join" href="https://t.me/George_chistyakov_bot?start=klubsite">Вступить в клуб</a>
+      <a class="btn tap join" href="https://t.me/chistyakk_tg">Перейти в ТГ-канал</a>
       <button class="btn ghost tap" id="more">Что внутри ↓</button>
     </div>
   </div>
@@ -615,10 +615,9 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 0}
 
 <section id="price">
   <div class="price" data-a="zoom">
-    <h2 style="margin:0">Участие в клубе</h2>
-    <p class="cap1" id="cap1">Мои курсы по отдельности стоят</p>
-    <div class="swap" id="swap"><span class="pa">11&nbsp;800&nbsp;₽</span><span class="pb shine">2990&nbsp;₽</span></div>
-    <p class="cap2" id="cap2">в месяц в клубе: курсы внутри и ещё много всего. Отменить можно в любой момент</p>
+    <h2 style="margin:0">Клуб закрыт</h2>
+    <p class="cap1">Новых участников сейчас не беру. Когда открою снова, напишу в ТГ-канале</p>
+    <p class="cap1" style="margin-bottom:14px">Вот что есть внутри клуба:</p>
     <ul class="pl">
       <li><b>Маркетинг с ИИ</b><span>продвижение, воронки и продающий контент с нейросетями</span></li>
       <li><b>Продуктивность</b><span>блог в одиночку: Claude берёт рутину на себя</span></li>
@@ -633,7 +632,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 0}
       <li><b>Разборы твоих работ</b><span>обратная связь лично от меня</span></li>
       <li><b>Эфиры и чат участников</b><span>вопросы, общение, поддержка</span></li>
     </ul>
-    <a class="btn tap join" href="https://t.me/George_chistyakov_bot?start=klubsite">Вступить в клуб</a>
+    <a class="btn tap join" href="https://t.me/chistyakk_tg">Перейти в ТГ-канал</a>
   </div>
 </section>
 
@@ -644,7 +643,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 0}
 
 <footer>Георгий Чистяков · видео, визуал и нейросети</footer>
 </main>
-<div class="dock" id="dock"><a class="btn tap join" href="https://t.me/George_chistyakov_bot?start=klubsite">Вступить за 2990 ₽/мес</a></div>
+<div class="dock" id="dock"><a class="btn tap join" href="https://t.me/chistyakk_tg">Клуб закрыт · ТГ-канал</a></div>
 
 <script>
 {
@@ -655,8 +654,8 @@ const buzz=(k='light')=>{try{const h=tg&&tg.HapticFeedback;if(h&&tg.platform&&tg
 const FAQ=[
  ['Подойдёт, если я новичок?','Да. Я объясняю простым языком и по шагам, а под каждым уроком лежат готовые промты, которые можно просто скопировать.'],
  ['Уроки не устареют?','Нейросети меняются быстро, поэтому это клуб, а не курс. Новые нейросети я тестирую сам и рассказываю, что из них стоит твоего времени.'],
- ['Как отменить подписку?','В любой момент, без звонков и объяснений.'],
- ['Можно оплатить зарубежной картой?','Да, для этого есть отдельная кнопка при оплате.']
+ ['Когда клуб откроется?','Точной даты пока нет. Об открытии напишу в бесплатном ТГ-канале.'],
+ ['Я уже в клубе, что меняется?','Ничего, доступ и подписка работают как раньше.']
 ];
 const REELS=[
  {v:'53 млн',img:'img/r53.webp',pl:'Инстаграм'},
@@ -774,7 +773,7 @@ let t0=null;function f(now){if(t0===null)t0=now;const t=((now-t0)/1000)%LOOP;
 requestAnimationFrame(f)})();
 
 // цена: зачёркивание и пункты по очереди
-{const pr=document.querySelector('.price');let d=false;new IntersectionObserver(es=>{if(!es[0].isIntersecting||d)return;d=true;setTimeout(()=>{document.getElementById('swap').classList.add('go');document.getElementById('cap1').classList.add('go');document.getElementById('cap2').classList.add('go');buzz('medium')},1100);
+{const pr=document.querySelector('.price');let d=false;new IntersectionObserver(es=>{if(!es[0].isIntersecting||d)return;d=true;
  [...pr.querySelectorAll('.pl li')].forEach((li,i)=>setTimeout(()=>{li.classList.add('on');buzz('tick')},700+i*140))},{threshold:.25}).observe(pr);}
 
 // «Знакомо?»: по мере прокрутки пункт краснеет и зачёркивается
